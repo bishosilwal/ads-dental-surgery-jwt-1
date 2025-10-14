@@ -9,9 +9,6 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
-@Data
-@AllArgsConstructor
-@NoArgsConstructor
 @Entity
 @Table(name = "dentists")
 public class Dentist {
@@ -47,6 +44,8 @@ public class Dentist {
     @JoinColumn(name = "user_id", unique = true)
     private User user;
     
+    public Dentist() {}
+    
     public Dentist(String dentistNumber, String firstName, String lastName, String email, 
                    String phoneNumber, Address address) {
         this.dentistNumber = dentistNumber;
@@ -56,4 +55,32 @@ public class Dentist {
         this.phoneNumber = phoneNumber;
         this.address = address;
     }
+    
+    // Getters and Setters
+    public Integer getDentistId() { return dentistId; }
+    public void setDentistId(Integer dentistId) { this.dentistId = dentistId; }
+    
+    public String getDentistNumber() { return dentistNumber; }
+    public void setDentistNumber(String dentistNumber) { this.dentistNumber = dentistNumber; }
+    
+    public String getFirstName() { return firstName; }
+    public void setFirstName(String firstName) { this.firstName = firstName; }
+    
+    public String getLastName() { return lastName; }
+    public void setLastName(String lastName) { this.lastName = lastName; }
+    
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
+    
+    public String getPhoneNumber() { return phoneNumber; }
+    public void setPhoneNumber(String phoneNumber) { this.phoneNumber = phoneNumber; }
+    
+    public Address getAddress() { return address; }
+    public void setAddress(Address address) { this.address = address; }
+    
+    public List<Appointment> getAppointments() { return appointments; }
+    public void setAppointments(List<Appointment> appointments) { this.appointments = appointments; }
+    
+    public User getUser() { return user; }
+    public void setUser(User user) { this.user = user; }
 }
