@@ -43,7 +43,7 @@ public class DentistService {
             dentist.getLastName(),
             dentist.getPhoneNumber(),
             dentist.getEmail(),
-            dentist.getAddress() != null ? 
+            dentist.getAddress() != null ?
                 new edu.miu.cs.cs489.lesson9.adswebapp.dto.AddressResponse(
                     dentist.getAddress().getAddressId(),
                     dentist.getAddress().getStreet(),

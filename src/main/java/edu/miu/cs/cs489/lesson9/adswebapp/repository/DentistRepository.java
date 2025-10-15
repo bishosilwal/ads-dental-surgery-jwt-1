@@ -8,12 +8,12 @@ import java.util.Optional;
 
 @Repository
 public interface DentistRepository extends JpaRepository<Dentist, Integer> {
-    
+
     Optional<Dentist> findByDentistNumber(String dentistNumber);
-    
+
     Optional<Dentist> findByEmail(String email);
-    
+
     Boolean existsByDentistNumber(String dentistNumber);
-    
+
     Boolean existsByEmail(String email);
 }

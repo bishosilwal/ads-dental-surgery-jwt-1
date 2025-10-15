@@ -44,7 +44,7 @@ public class PatientService {
             patient.getPhoneNumber(),
             patient.getEmail(),
             patient.getDateOfBirth(),
-            patient.getPrimaryAddress() != null ? 
+            patient.getPrimaryAddress() != null ?
                 new edu.miu.cs.cs489.lesson9.adswebapp.dto.AddressResponse(
                     patient.getPrimaryAddress().getAddressId(),
                     patient.getPrimaryAddress().getStreet(),

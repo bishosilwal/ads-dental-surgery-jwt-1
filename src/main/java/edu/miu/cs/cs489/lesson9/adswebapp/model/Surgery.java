@@ -14,25 +14,25 @@ import java.util.List;
 @Entity
 @Table(name = "surgeries")
 public class Surgery {
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer surgeryId;
-    
+
     @NotBlank(message = "Surgery Number is required")
     @Column(unique = true, nullable = false)
     private String surgeryNumber;
-    
+
     @NotBlank(message = "Surgery Name is required")
     private String surgeryName;
-    
+
     @OneToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinColumn(name = "address_id", unique = true, nullable = true)
     private Address address;
-    
+
     @OneToMany(mappedBy = "surgery")
     private List<Appointment> appointments;
-    
+
     public Surgery(String surgeryNumber, String surgeryName, Address address) {
         this.surgeryNumber = surgeryNumber;
         this.surgeryName = surgeryName;

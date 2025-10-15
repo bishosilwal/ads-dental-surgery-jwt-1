@@ -11,14 +11,14 @@ import java.util.List;
 
 @Repository
 public interface AppointmentRepository extends JpaRepository<Appointment, Integer> {
-    
+
     List<Appointment> findByDentist(Dentist dentist);
-    
+
     List<Appointment> findByPatient(Patient patient);
-    
+
     List<Appointment> findByAppointmentDateTimeBetween(LocalDateTime start, LocalDateTime end);
-    
+
     List<Appointment> findByDentistAndAppointmentDateTimeBetween(Dentist dentist, LocalDateTime start, LocalDateTime end);
-    
+
     List<Appointment> findByPatientAndAppointmentDateTimeBetween(Patient patient, LocalDateTime start, LocalDateTime end);
 }
